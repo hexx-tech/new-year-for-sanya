@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Сани ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#071b17,#174333,#071b17);
+ color:#fff5df;text-align:center;
+ font-family:Georgia,serif;
+ display:flex;align-items:center;justify-content:center;
+ overflow-x:hidden;padding:20px;
+}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.box{
+ width:100%;max-width:500px;padding:30px 20px;
+ background:#ffffff0c;border:1px solid #d9bd75;
+ border-radius:25px;box-shadow:0 0 35px #0005;
+ position:relative;z-index:2;
+}
+h1{color:#f2d58c;font-size:32px}
+p{line-height:1.8}
+.tree{font-size:75px;animation:glow 2s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 15px gold)}}
+button{
+ background:linear-gradient(135deg,#f7e3a5,#bd9147);
+ color:#173024;border:0;border-radius:30px;
+ padding:14px 24px;margin:10px;font-size:16px;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{transform:scale(1.05)}
+.hidden{display:none!important}
+.gift{font-size:90px;cursor:pointer;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.heart{font-size:50px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.progress{height:7px;background:#ffffff33;border-radius:10px;margin:20px 0}
+.fill{height:100%;width:1%;background:#e9c978;border-radius:10px;transition:.4s}
+.card{
+ min-height:180px;padding:25px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;background:#ffffff10;
+ border:1px solid #d9bd7566;border-radius:20px;
+ animation:appear .4s;
+}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.reason{font-size:23px;line-height:1.6}
+.final{font-size:17px;line-height:2;color:#f5e7ca}
+.music{position:fixed;top:12px;right:12px;z-index:5}
+</style>
+</head>
+<body>
+
+<div id="snow"></div>
+<button class="music" onclick="musicToggle()">♫</button>
+<audio id="music" loop src="music.mp3"></audio>
+
+<div class="box">
+
+<section id="welcome">
+<div class="tree">🎄</div>
+<h1>Для моей любимой Сани</h1>
+<p>Я приготовила для тебя кое-что особенное...</p>
+<div class="gift">🎁</div>
+<p>100 причин, почему я тебя люблю.</p>
+<button onclick="openIntro()">Открыть подарок ❤️</button>
+</section>
+
+<section id="intro" class="hidden">
+<div class="heart">💗</div>
+<h1>Маленькое признание</h1>
+<p>В этом подарке спрятаны 100 причин, почему ты особенная для меня.</p>
+<p>И последняя будет самой главной...</p>
+<button onclick="start()">Начать ❤️</button>
+</section>
+
+<section id="game" class="hidden">
+<h1>100 причин любви</h1>
+<p id="counter">Причина 1 из 100</p>
+<div class="progress"><div class="fill" id="fill"></div></div>
+<div class="card">
+<div class="heart">💗</div>
+<div class="reason" id="reason"></div>
+</div>
+<button id="next" onclick="next()">Следующая →</button>
+</section>
+
+<section id="ending" class="hidden">
+<div class="tree">🎄</div>
+<div class="heart">❤️</div>
+<h1>С Новым годом, Саня!</h1>
+<h2 style="color:#e9c978">Моя сотая причина</h2>
+<div class="final">
+Потому что это именно ТЫ. ❤️
+<br><br>
+Моя любимая красотуля и коротышка, поздравляю тебя с Новым годом!
+<br><br>
+Я хочу, чтобы этот год подарил тебе море счастья, исполнения желаний, улыбок и самых прекрасных моментов.
+<br><br>
+Пусть у тебя всегда будут силы идти к мечтам, люди, которые тебя ценят, и причины улыбаться каждый день.
+<br><br>
+Спасибо тебе за то, что ты есть в моей жизни. За каждую улыбку, каждое сообщение, каждый момент и все наши воспоминания.
+<br><br>
+Я хочу, чтобы впереди у нас было ещё очень много счастливых дней, объятий и совместных праздников.
+<br><br>
+Ты невероятная, особенная и очень дорогая мне.
+<br><br>
+Я тебя сильна сильна люблю. И среди всех ста причин главная всегда будет одна — и это ты конечно же.
+<br><br>
+<b style="font-size:25px;color:#f2d58c">С НОВЫМ ГОДОМ, МОЯ ЛЮБИМАЯ! 🎁</b>
+</div>
+<div class="heart">💗</div>
+<button onclick="hearts()">Ещё любви ❤️</button>
+<div id="extra"></div>
+</section>
+
+</div>
+
+<script>
+const reasons = [
+"За твою улыбку.",
+"За твои красивые глаза.",
+"За твой голос.",
+"За твой смех.",
+"За то, что ты есть.",
+"За твою доброту.",
+"За твою нежность.",
+"За твой характер.",
+"За твои объятия.",
+"За то, что ты делаешь меня счастливым.",
+"За наши разговоры.",
+"За каждое твоё сообщение.",
+"За твои милые привычки.",
+"За то, что с тобой спокойно.",
+"За твою заботу.",
+"За твою искренность.",
+"За то, что ты умеешь рассмешить меня.",
+"За твои шутки, хоть иногда и странные.",
+"За твои красивые слова.",
+"За то, что я скучаю по тебе.",
+"За то, что ты особенная.",
+"За твои реакции.",
+"За твою улыбку в мою сторону.",
+"За наши воспоминания.",
+"За то, что с тобой можно быть собой.",
+"За твою поддержку.",
+"За твою милоту.",
+"За то, что ты умеешь удивлять.",
+"За то, что ты вдохновляешь меня.",
+"За каждый момент с тобой.",
+"За то, что ты неповторимая.",
+"За твои комплименты.",
+"За то, что ты понимаешь меня.",
+"За твои маленькие сюрпризы.",
+"За то, что ты делаешь мои дни ярче.",
+"За твой взгляд.",
+"За твоё тепло.",
+"За то, что мне нравится просто смотреть на тебя.",
+"За наши смешные моменты.",
+"За то, что ты мой любимый человек.",
+"За твою ласку.",
+"За то, что я могу делиться с тобой всем.",
+"За твою индивидуальность.",
+"За бабочек в животе.",
+"За то, что ты умеешь быть рядом.",
+"За каждое твоё привет.",
+"За то, что ты делаешь обычные дни особенными.",
+"За то, что хочется тебя обнимать.",
+"За твои милые сообщения.",
+"За то, что ты такая родная.",
+"За наши секреты.",
+"За твои мечты.",
+"За то, что ты умеешь радовать.",
+"За твою улыбку даже в обычный день.",
+"За то, что ты моя радость.",
+"За твою непредсказуемость.",
+"За то, что ты умеешь слушать.",
+"За то, что я думаю о тебе перед сном.",
+"За то, что хочется узнавать тебя ещё больше.",
+"За твою красоту.",
+"За то, что ты делаешь меня лучше.",
+"За твоё терпение.",
+"За то, что ты умеешь быть милой.",
+"За каждую минуту рядом.",
+"За то, что ты мой маленький праздник.",
+"За твои эмоции.",
+"За улыбку от одного твоего сообщения.",
+"За то, что ты делаешь мир уютнее.",
+"За то, что хочется заботиться о тебе.",
+"За твою нежную душу.",
+"За твои маленькие сюрпризы.",
+"За то, что ты всегда в моих мыслях.",
+"За то, что ты настоящая.",
+"За твой смех.",
+"За то, что с тобой хочется мечтать.",
+"За наши планы.",
+"За то, что ты достойна всего прекрасного.",
+"За то, что ты моя любимая девочка.",
+"За то, что ты появилась в моей жизни.",
+"За то, что хочется встречать с тобой праздники.",
+"За каждую мелочь, связанную с тобой.",
+"За то, что ты делаешь моё сердце счастливым.",
+"За то, что с тобой хочется остановить время.",
+"За то, что ты приносишь свет.",
+"За то, что ты умеешь поддержать.",
+"За тысячи моментов, которые я хочу пережить с тобой.",
+"За то, что ты мой дорогой человек.",
+"За твою неповторимость.",
+"За то, что хочется видеть тебя счастливой.",
+"За то, что я могу назвать тебя своей любимой.",
+"За то, что ты делаешь каждый день теплее.",
+"За то, что я выбираю тебя.",
+"За то, что ты заставляешь сердце биться чаще.",
+"За то, что ты прекрасная.",
+"За счастье рядом с тобой.",
+"За то, что ты моя радость и нежность.",
+"За то, что хочется беречь тебя.",
+"За каждую мелочь в тебе.",
+"За то, что ты появилась в моей жизни.",
+"За то, что ты — это ты. ❤️"
+];
+
+let current=0;
+
+function show(id){
+ document.querySelectorAll('.box section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function openIntro(){show('intro')}
+function start(){
+ current=0;
+ show('game');
+ render();
+}
+
+function render(){
+ document.getElementById('counter').textContent=
+ `Причина ${current+1} из 100`;
+ document.getElementById('fill').style.width=
+ ((current+1))+'%';
+ document.getElementById('reason').textContent=reasons[current];
+ document.getElementById('next').textContent=
+ current===99?'Открыть сотую причину ❤️':'Следующая →';
+}
+
+function next(){
+ if(current===99){
+  show('ending');
+  confetti();
+ }else{
+  current++;
+  render();
+ }
+}
+
+function musicToggle(){
+ const m=document.getElementById('music');
+ if(m.paused){
+  m.play().catch(()=>alert('Добавь music.mp3 в репозиторий'));
+ }else m.pause();
+}
+
+function hearts(){
+ document.getElementById('extra').innerHTML=
+ '<p style="font-size:35px">❤️ 💗 💖 💝 💕 ❤️</p>';
+}
+
+function confetti(){
+ for(let i=0;i<45;i++){
+  let e=document.createElement('div');
+  e.textContent=['❤️','💗','✨','❄️','💖'][Math.floor(Math.random()*5)];
+  e.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:25px;z-index:20;transition:transform 4s,opacity 4s`;
+  document.body.appendChild(e);
+  setTimeout(()=>{
+   e.style.transform='translateY(110vh) rotate(500deg)';
+   e.style.opacity='0';
+  },100);
+  setTimeout(()=>e.remove(),4200);
+ }
+}
+
+for(let i=0;i<55;i++){
+ let s=document.createElement('div');
+ s.className='snow';
+ s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.fontSize=(10+Math.random()*15)+'px';
+ s.style.animationDuration=(5+Math.random()*8)+'s';
+ s.style.animationDelay=Math.random()*8+'s';
+ document.getElementById('snow').appendChild(s);
+}
+</script>
+</body>
+</html>
